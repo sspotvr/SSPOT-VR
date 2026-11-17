@@ -23,7 +23,10 @@ using UnityEngine;
 /// Sends messages to gazed GameObject.
 /// </summary>
 public class CameraPointer : MonoBehaviour {
-    
+
+    private const float LargeCrosshairMultiplier = 0.85f;
+    private const float SmallCrosshairMultiplier = 0.60f;
+
     private GameObject gazedAtObject;
     private const float MaxDistance = 100;
     [SerializeField] public Camera uiCamera;
@@ -83,12 +86,12 @@ public class CameraPointer : MonoBehaviour {
                 // If gazed object is clickable, scale up crosshair
                 if (gazedAtObject.CompareTag("Clickable"))
                 {
-                    crosshairController.SetCrosshairScale(new Vector3(1.75f, 1.75f, 1.75f));
+                    crosshairController.SetCrosshairScale(Vector3.one * LargeCrosshairMultiplier);
                     audioSource.PlayOneShot(interactable);
                 }
                 else
                 {
-                    crosshairController.SetCrosshairScale(new Vector3(1f, 1f, 1f));
+                    crosshairController.SetCrosshairScale(Vector3.one * SmallCrosshairMultiplier);
                 }
             }
         }
