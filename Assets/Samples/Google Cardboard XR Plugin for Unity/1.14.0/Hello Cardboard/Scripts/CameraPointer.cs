@@ -34,7 +34,7 @@ public class CameraPointer : MonoBehaviour {
 
     private AudioSource audioSource;
     [SerializeField] private AudioClip interactable;
-    [SerializeField] private AudioClip successfulInteraction;
+    // [SerializeField] private AudioClip successfulInteraction;
 
     // Root of the player that owns this camera. Its own colliders (body, the cube in its hand)
     // are skipped by the gaze raycast, so they never block what the player is looking at.
@@ -120,7 +120,8 @@ public class CameraPointer : MonoBehaviour {
                 if (gazedAtObject)
                     gazedAtObject.SendMessage("OnPointerClick", SendMessageOptions.DontRequireReceiver);
 
-                audioSource.PlayOneShot(successfulInteraction);
+                // print(successfulInteraction);
+                // audioSource.PlayOneShot(successfulInteraction);
             }
         }
     }

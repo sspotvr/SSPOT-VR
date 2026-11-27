@@ -66,7 +66,7 @@ public class TeleportToObject : MonoBehaviourPun
     {
         // The player's root is at eye level (camera at local 0), so the teleporter marks where the eyes go.
         PlayerSetup.Local.transform.position = transform.position;
-        Debug.Log("Teleportado!");
+        // Debug.Log("Teleportado!");
         PlayerTeleported?.Invoke();
         
         if (ElevatorSync.instance != null)
@@ -86,7 +86,7 @@ public class TeleportToObject : MonoBehaviourPun
             Debug.Log("Não encontrei o elevator sync");
         }
 
-        Debug.Log("Tocando Audio!");
+        // Debug.Log("Tocando Audio!");
         if (playAudioOnTeleport) AudioSource.PlayClipAtPoint(audioSource.clip, transform.position);
         if(firstTime && clips.Length != 0) await Voice.instance.Speak(clips);
 

@@ -86,6 +86,10 @@ MonoBehaviour:
     m_Localized: Modo VR
     m_Metadata:
       m_Items: []
+  - m_Id: 523773005569974272
+    m_Localized: "M\xFAsica"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

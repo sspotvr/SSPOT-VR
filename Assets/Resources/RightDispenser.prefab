@@ -226,6 +226,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 744dbe48a6b2cba408e480a14896dbd0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cubeInteraction: {fileID: 8300000, guid: 57efaada75e241b44a628b6c83af7f3e, type: 3}
   Cube:
     type: 4
 --- !u!114 &462939132697353544

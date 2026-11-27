@@ -22708,9 +22708,9 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2630006146148132208, guid: 33a68f8067bfb1443ab1af39075d3918, type: 3}
-      propertyPath: m_Size
-      value: 1
+    - target: {fileID: 2032700822822252830, guid: 33a68f8067bfb1443ab1af39075d3918, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.000015880842
       objectReference: {fileID: 0}
     - target: {fileID: 3406891595388295624, guid: 33a68f8067bfb1443ab1af39075d3918, type: 3}
       propertyPath: m_LocalPosition.x
@@ -22754,23 +22754,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6712931258763009249, guid: 33a68f8067bfb1443ab1af39075d3918, type: 3}
       propertyPath: sceneViewId
-      value: 195
-      objectReference: {fileID: 0}
-    - target: {fileID: 6807647415739023433, guid: 33a68f8067bfb1443ab1af39075d3918, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6807647416902937990, guid: 33a68f8067bfb1443ab1af39075d3918, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6807647416902937990, guid: 33a68f8067bfb1443ab1af39075d3918, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6807647417377555760, guid: 33a68f8067bfb1443ab1af39075d3918, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7983482469637233109, guid: 33a68f8067bfb1443ab1af39075d3918, type: 3}
       propertyPath: m_AnchorMax.x
@@ -22782,7 +22766,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7983482469637233109, guid: 33a68f8067bfb1443ab1af39075d3918, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 0.000030875206
       objectReference: {fileID: 0}
     - target: {fileID: 8059194558375514308, guid: 33a68f8067bfb1443ab1af39075d3918, type: 3}
       propertyPath: m_AnchorMax.x

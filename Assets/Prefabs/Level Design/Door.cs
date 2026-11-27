@@ -73,7 +73,7 @@ namespace SSPot
 
             canOperate = false;
 
-            Debug.Log("Door is operating. Current state: " + (isClosed ? "Closed" : "Open"));
+            // Debug.Log("Door is operating. Current state: " + (isClosed ? "Closed" : "Open"));
 
             Vector3 rightTarget = isClosed
                 ? rightClosedPosition + Vector3.left * openDistance
@@ -106,7 +106,7 @@ namespace SSPot
             doorRight.localPosition = rightTarget;
             doorLeft.localPosition = leftTarget;
 
-            Debug.Log("Door operation completed. New state: " + (isClosed ? "Open" : "Closed"));
+            // Debug.Log("Door operation completed. New state: " + (isClosed ? "Open" : "Closed"));
 
             isClosed = !isClosed;
             canOperate = true;

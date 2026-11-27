@@ -3,7 +3,8 @@ guid: 744dbe48a6b2cba408e480a14896dbd0
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - cubeInteraction: {fileID: 8300000, guid: c164ac37ebc16824e8d37b318029eeed, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

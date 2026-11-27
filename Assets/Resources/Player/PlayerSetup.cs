@@ -32,15 +32,15 @@ public class PlayerSetup : MonoBehaviourPun
     [SerializeField] private GameObject playerCamera;
     [SerializeField] private GameObject uiCamera;
 
-    private AudioSource audioSource;
-    [SerializeField] private AudioClip notInteractable;
-    [SerializeField] private AudioClip destroyCube;
+    // private AudioSource audioSource;
+    // [SerializeField] private AudioClip notInteractable;
+    // [SerializeField] private AudioClip destroyCube;
 
 
-    private void Start()
-    {
-        audioSource = GetComponent<AudioSource>();
-    }
+    // private void Start()
+    // {
+    //     audioSource = GetComponent<AudioSource>();
+    // }
 
     private void Awake()
     {
@@ -91,12 +91,12 @@ public class PlayerSetup : MonoBehaviourPun
         {
             // Call DestroyCubeOnHandRpc using this View ID
             photonView.RPC(nameof(DestroyCubeOnHandRpc), RpcTarget.AllBuffered);
-            audioSource.PlayOneShot(destroyCube);
+            // audioSource.PlayOneShot(destroyCube);
         }
-        else // if empty-handed
-        {
-            audioSource.PlayOneShot(notInteractable);
-        }
+        // else // if empty-handed
+        // {
+        //     audioSource.PlayOneShot(notInteractable);
+        // }
     }
 
     /// <summary>

@@ -1,5 +1,6 @@
-using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
+using System.Collections;
 using System.Collections.Generic;
 
 
@@ -7,6 +8,7 @@ namespace SSPot
 {
     public class Jukebox : MonoBehaviour
     {
+        [SerializeField] private Slider volumeSlider;
         [SerializeField] private AudioSource audioSource;
         private readonly List<AudioClip> playlist = new();
         private int index;
@@ -14,7 +16,7 @@ namespace SSPot
         private void Start() // loads the songs and randomizes the playlist sequence
         {
             DontDestroyOnLoad(gameObject);
-            
+
             playlist.AddRange(Resources.LoadAll<AudioClip>("Music"));
 
             // Fisher-Yates Shuffle Algorithm
@@ -31,15 +33,20 @@ namespace SSPot
         {
             while (true)
             {
-                audioSource.clip = playlist[index];
-                print("playing song: " + audioSource.clip);
-                audioSource.Play();
+                print("playing song: " + playlist[index]);
+                audioSource.PlayOneShot(playlist[index]);
 
                 yield return new WaitWhile(() => audioSource.isPlaying);
 
                 ++index;
                 if (index >= playlist.Count) index = 0;
             }
+        }
+
+        public void ChangeVolume()
+        {
+            print("changed volume to " + volumeSlider.value);
+            audioSource.volume = volumeSlider.value;
         }
     }
 }

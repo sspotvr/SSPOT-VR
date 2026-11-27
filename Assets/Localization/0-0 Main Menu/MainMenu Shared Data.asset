@@ -83,6 +83,10 @@ MonoBehaviour:
     m_Key: VRSetting
     m_Metadata:
       m_Items: []
+  - m_Id: 523773005569974272
+    m_Key: MusicVolumeText
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

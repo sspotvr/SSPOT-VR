@@ -86,6 +86,10 @@ MonoBehaviour:
     m_Localized: VR Mode
     m_Metadata:
       m_Items: []
+  - m_Id: 523773005569974272
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
