@@ -1,3 +1,4 @@
+using Photon.Pun;
 using SSPot.Scenes;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -16,15 +17,43 @@ namespace SSPot.Scripts.DeveloperConsole.Commands
 				return false;
 			}
 
-			if (!int.TryParse(args[0], out int sceneName))
+			if (!int.TryParse(args[0], out int buildIndex))
 			{
 				Debug.LogError($"Invalid scene name: {args[0]}");
 				return false;
 			}
 
-			SceneManager.LoadScene(sceneName);
-			//SceneLoader.Instance.LoadScene(sceneName);
-			Debug.Log($"Changing scene to: {sceneName}");
+			if (buildIndex < 0 || buildIndex >= SceneManager.sceneCountInBuildSettings)
+			{
+				Debug.LogError($"Scene {buildIndex} is not in the build settings.");
+				return false;
+			}
+
+			Debug.Log($"Changing scene to: {buildIndex}");
+
+			// In a multiplayer room the scene must change for everyone, through the host: a local
+			// SceneManager.LoadScene would leave the other player behind, and the avatars instantiated in
+			// the meantime would only exist for one of the two players.
+			if (PhotonNetwork.InRoom && !PhotonNetwork.OfflineMode)
+			{
+				if (SceneLoader.Instance)
+				{
+					SceneLoader.Instance.LoadScene(buildIndex); // works from either player
+					return true;
+				}
+
+				if (PhotonNetwork.IsMasterClient)
+				{
+					PhotonNetwork.AutomaticallySyncScene = true;
+					PhotonNetwork.LoadLevel(buildIndex);
+					return true;
+				}
+
+				Debug.LogError("No SceneLoader in this scene: only the host can change the scene.");
+				return true;
+			}
+
+			SceneManager.LoadScene(buildIndex);
 			return true;
 		}
 	}

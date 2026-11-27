@@ -89,9 +89,11 @@ namespace SSpot.Ambient.ComputerCode
                 // (see SyncRangeTo) - the loop's own +/- controls would just fight that, so hide them.
                 bool manualControl = ParentCell == null || !ParentCell.HasCondition;
                 increaseAmountButton.SetActive(manualControl && range < cachedMaxRange);
-                if (decreaseAmountButton) decreaseAmountButton.SetActive(manualControl);
+                // At the minimum range there is nothing to shrink: the loop is removed by clicking the
+                // "Repetir" block itself (RemoveLoopOnClick), like the If/Senão blocks, so no "x" button.
+                if (decreaseAmountButton) decreaseAmountButton.SetActive(manualControl && range > MinRange);
 
-                rangeText.text = range == MinRange ? "x" : "<";
+                rangeText.text = "<";
                 if (rangeLabelText) rangeLabelText.text = RangeLabel(range);
                 UpdatePanelScale();
             }

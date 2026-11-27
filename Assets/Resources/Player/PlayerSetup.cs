@@ -65,6 +65,12 @@ public class PlayerSetup : MonoBehaviourPun
         DestroyIfPresent<SSPot.CameraChanger>();
         DestroyIfPresent<SSPot.CanvasToggler>();
 
+        // Every canvas of the avatar (crosshair HUD, suit color and emoji menus, loading screen) is Screen
+        // Space - Overlay, so the other player's copies would be drawn on this screen too: a second
+        // crosshair and customization menus that never close. They only belong to their owner.
+        foreach (var canvas in GetComponentsInChildren<Canvas>(true))
+            canvas.gameObject.SetActive(false);
+
         enabled = false;
     }
     

@@ -91,7 +91,7 @@ public class TeleportToObject : MonoBehaviourPun
         if(firstTime && clips.Length != 0) await Voice.instance.Speak(clips);
 
         firstTime = false;
-        if(opensDoor) door.GetComponent<Door>().Operate();
+        if (opensDoor && door) door.Open();
     }
     
     private void Rotate()

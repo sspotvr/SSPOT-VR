@@ -128,7 +128,7 @@ namespace SSPot.Scenes
 
         private void OnSceneLoaded()
         {
-            SpeakAtStart.instance.StartSpeaking();
+            if (SpeakAtStart.instance) SpeakAtStart.instance.StartSpeaking();
             Debug.LogWarning($"Scene {CurrentScene.name} loaded.");
 		}
     }
