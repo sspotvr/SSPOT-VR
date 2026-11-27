@@ -151,7 +151,7 @@ namespace SSPot
             }
 
             isOpen = true;
-            Debug.Log($"Door '{name}' opening.", this);
+            // Debug.Log($"Door '{name}' opening.", this);
 
             if (isActiveAndEnabled) StartCoroutine(MoveDoors());
             else SetLeaves(1f);

@@ -23,7 +23,10 @@ using UnityEngine;
 /// Sends messages to gazed GameObject.
 /// </summary>
 public class CameraPointer : MonoBehaviour {
-    
+
+    private const float LargeCrosshairMultiplier = 0.85f;
+    private const float SmallCrosshairMultiplier = 0.60f;
+
     private GameObject gazedAtObject;
     private const float MaxDistance = 100;
     [SerializeField] public Camera uiCamera;
@@ -31,7 +34,7 @@ public class CameraPointer : MonoBehaviour {
 
     private AudioSource audioSource;
     [SerializeField] private AudioClip interactable;
-    [SerializeField] private AudioClip successfulInteraction;
+    // [SerializeField] private AudioClip successfulInteraction;
 
     // Root of the player that owns this camera. Its own colliders (body, the cube in its hand)
     // are skipped by the gaze raycast, so they never block what the player is looking at.
@@ -83,12 +86,12 @@ public class CameraPointer : MonoBehaviour {
                 // If gazed object is clickable, scale up crosshair
                 if (gazedAtObject.CompareTag("Clickable"))
                 {
-                    crosshairController.SetCrosshairScale(new Vector3(1.75f, 1.75f, 1.75f));
+                    crosshairController.SetCrosshairScale(Vector3.one * LargeCrosshairMultiplier);
                     audioSource.PlayOneShot(interactable);
                 }
                 else
                 {
-                    crosshairController.SetCrosshairScale(new Vector3(1f, 1f, 1f));
+                    crosshairController.SetCrosshairScale(Vector3.one * SmallCrosshairMultiplier);
                 }
             }
         }
@@ -117,7 +120,8 @@ public class CameraPointer : MonoBehaviour {
                 if (gazedAtObject)
                     gazedAtObject.SendMessage("OnPointerClick", SendMessageOptions.DontRequireReceiver);
 
-                audioSource.PlayOneShot(successfulInteraction);
+                // print(successfulInteraction);
+                // audioSource.PlayOneShot(successfulInteraction);
             }
         }
     }
